@@ -1,6 +1,5 @@
 export class Data {
-        public lables?: string;
+        public label?: string;
     public data?:number[];
     public backgroundColor?:string[];
-    public hoverOffset?:number;
 }

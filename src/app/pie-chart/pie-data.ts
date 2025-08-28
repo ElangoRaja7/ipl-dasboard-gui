@@ -1,8 +1,8 @@
-import { DataSets } from "./data-sets";
+import { Data } from "@angular/router";
 
 
 export class PieData {
 
-    public lables?:string[];
-    public dataSets?:DataSets;
+    public labels?:string[];
+    public datasets?:Data[];
 }

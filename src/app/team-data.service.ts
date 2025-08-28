@@ -13,11 +13,12 @@ export class TeamDataService {
 
   private teamNames?: string[];
   public winLossPie?: PieData;
-  public lables: string[] = ["WIN", "LOSS", "TIE", "NA"];
+  public labels: string[] = ["WIN", "LOSS", "TIE", "NA"];
 
   public winLossData?: Data;
-  public winLossDataSet?: DataSets;
+  public winLossDataSet?: Data[];
   public winLossPieChart?:any;
+ 
 
   public getTeamNames(): string[] {
     this.teamNames = ["Chennai Super Kings", "Delhi Capitals", "Gujrat Titans", "Kolkata Knight Riders", "Lucknow Super Giants", "Mumbai Indias"
@@ -28,35 +29,38 @@ export class TeamDataService {
   public getWinLossDataConfig():any {
 
     this.winLossPie = new PieData();
-    this.winLossPie.lables = this.lables;
+    this.winLossPie.labels = this.labels;
 
-    let winLossDataSet = new DataSets();
-    winLossDataSet.dataSets = [{
+
+    this.winLossPie.datasets=[{
+      label: "Win-loss",
       data: [60, 30, 5, 5],
-      backgroundColor: ['rgb(255, 99, 132)', 'rgb(54, 162, 235)', 'rgb(255, 205, 86)'],
-      lables: "Win-loss",
-      hoverOffset: 4
-
+      backgroundColor: ['rgb(255, 99, 132)', 'rgb(54, 162, 235)', 'rgb(255, 205, 86)', 'rgb(255, 255, 86)']
+      
     }];
 
-    this.winLossPie.dataSets = winLossDataSet;
 
-    let winLossPieConfig: any={
+    // let winLossPieConfig: any={
+    //   type:'pie',
+    //   data:{
+    //     labels:this.lables,
+    //     datasets:[
+    //       {
+    //         label:"Win-loss",
+    //          data: [60, 30, 5, 5],
+    //         backgroundcolor:['rgb(255, 99, 132)', 'rgb(54, 162, 235)', 'rgb(255, 205, 86)', 'rgb(255, 255, 86)']
+    //       }
+    //     ]
+
+    //   }
+
+    // };
+//return this.winLossPieChart= new Chart("myChart",winLossPieConfig);
+ let winLossPieConfig: any={
       type:'pie',
-      data:{
-        labels:this.lables,
-        datasets:[
-          {
-            label:"Win-loss",
-             data: [60, 30, 5, 5],
-            backgroundcolor:['rgb(255, 99, 132)', 'rgb(54, 162, 235)', 'rgb(255, 205, 86)', 'rgb(255, 255, 86)']
-          }
-        ]
-
-      }
+      data:this.winLossPie
 
     };
-//return this.winLossPieChart= new Chart("myChart",winLossPieConfig);
 
 return winLossPieConfig;
   }

@@ -1,6 +1,6 @@
 .sidebar {
-  width: 20vw; /* 15% of the viewport width */
-  height: 40vh; /* 100% of the viewport height */
+  width:18vw; /* 15% of the viewport width */
+  height: 35vh; /* 100% of the viewport height */
   position: fixed; /* Keeps the sidebar in place when scrolling */
   top: 0; /* Aligns to the top of the viewport */
   right: 0; /* Aligns to the left of the viewport */
