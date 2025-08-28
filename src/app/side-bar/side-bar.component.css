@@ -1,0 +1,24 @@
+.sidebar {
+    width: 15vw; /* 15% of the viewport width */
+    height: 100vh;/* 100% of the viewport height */
+    position: fixed;/* Keeps the sidebar in place when scrolling */
+    top: 0;/* Aligns to the top of the viewport */
+    left: 0;/* Aligns to the left of the viewport */
+    background-color: oklch(70.9% 0.015 304.04);/* Example background color */
+    overflow-y: auto;/* Adds scroll if content exceeds height */
+    display: flex;
+    flex-direction: column;
+    /* border: 10px;
+    border-color: green; */
+
+
+}
+
+.borderd {
+    border: 10px;
+    border-color: black;
+}
+
+.sidebar button {
+    display: block;
+}
